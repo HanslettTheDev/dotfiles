@@ -1,0 +1,47 @@
+# ~/.config/dunst/dunstrc  (Venom notifications)
+
+[global]
+    monitor = 0
+    follow = none
+    origin = top-right
+    offset = 18x58
+    width = (280, 380)
+    height = 300
+    notification_limit = 5
+    gap_size = 10
+    padding = 14
+    horizontal_padding = 16
+    corner_radius = 14
+    frame_width = 1
+    frame_color = "#d98a90"
+    separator_color = frame
+    font = JetBrainsMono Nerd Font 10
+    markup = full
+    format = "<span foreground='#d98a90'><b>%s</b></span>\n%b"
+    alignment = left
+    vertical_alignment = center
+    word_wrap = yes
+    ellipsize = end
+    icon_position = off
+    show_age_threshold = -1
+    sticky_history = no
+    history_length = 20
+    mouse_left_click = close_current
+    mouse_middle_click = do_action, close_current
+    mouse_right_click = close_all
+
+[urgency_low]
+    background = "#0d1419e6"
+    foreground = "#8a9da6"
+    timeout = 4
+
+[urgency_normal]
+    background = "#0d1419e6"
+    foreground = "#d8dee2"
+    timeout = 7
+
+[urgency_critical]
+    background = "#0d1419f2"
+    foreground = "#ffffff"
+    frame_color = "#ff6e5e"
+    timeout = 0
