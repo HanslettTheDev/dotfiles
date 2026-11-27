@@ -1,0 +1,10 @@
+configuration {
+  modi: "run";
+  show-icons: false;
+  display-run: "run";
+  matching: "fuzzy";
+  sorting-method: "fzf";
+  case-sensitive: false;
+}
+
+@theme "~/.config/rofi/venom.rasi"

@@ -1,0 +1,75 @@
+/* ~/.config/rofi/venom.rasi */
+
+* {
+  bg:     #0f1318f0;
+  line:   #1c2327;
+  fg:     #d8dee2;
+  dim:    #8a9da6;
+  teal:   #6fb3c4;
+  pink:   #d98a90;
+  ink:    #0d1419;
+  background-color: transparent;
+  text-color: @fg;
+  font: "JetBrainsMono Nerd Font 11";
+}
+
+window {
+  location: center;
+  anchor: center;
+  width: 480px;
+  background-color: @bg;
+  border: 1px;
+  border-color: @pink;
+  border-radius: 14px;
+}
+
+mainbox {
+  padding: 12px;
+  spacing: 8px;
+  children: [ inputbar, listview ];
+}
+
+inputbar {
+  padding: 4px 8px 12px 8px;
+  spacing: 0px;
+  border: 0 0 1px 0;
+  border-color: @line;
+  children: [ prompt, textbox-prompt-colon, entry ];
+}
+
+prompt { text-color: @pink; }
+
+textbox-prompt-colon {
+  expand: false;
+  str: " ❯ ";
+  text-color: @pink;
+}
+
+entry {
+  text-color: @fg;
+  placeholder: "";
+}
+
+listview {
+  lines: 8;
+  dynamic: true;
+  scrollbar: false;
+  spacing: 4px;
+  fixed-height: false;
+}
+
+element {
+  padding: 7px 12px;
+  border-radius: 8px;
+}
+
+element-text {
+  background-color: transparent;
+  text-color: inherit;
+}
+
+element selected.normal {
+  background-color: @teal;
+  text-color: @ink;
+  font: "JetBrainsMono Nerd Font Bold 11";
+}
