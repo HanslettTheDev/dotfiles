@@ -114,6 +114,9 @@ return require("packer").startup(function(use)
     -- Live server
     use("https://forge.barrettruth.com/barrettruth/live-server.nvim")
 
+    -- Markdown Preview
+    use("MeanderingProgrammer/render-markdown.nvim")
+
     -- Vim Obsession
     use("tpope/vim-obsession")
 

@@ -13,36 +13,60 @@
   "marks": [],
   "name": "1",
   "orientation": "horizontal",
-  "percent": 0.5,
+  "percent": 0.3333333333333333,
   "scratchpad_state": "none",
   "sticky": false,
   "type": "workspace",
   "workspace_layout": "default",
+  "output": "HDMI-1",
   "nodes": [
     {
       "border": "normal",
-      "current_border_width": 2,
+      "current_border_width": -1,
       "floating": "auto_off",
       "fullscreen_mode": 0,
       "geometry": {
-        "x": 2,
-        "y": 18,
-        "width": 1346,
-        "height": 1041
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
       },
       "layout": "splith",
       "marks": [],
-      "name": "www.youtube.com - Google Chrome",
-      "orientation": "none",
-      "percent": 0.7,
+      "name": null,
+      "orientation": "horizontal",
+      "percent": 0.625,
       "scratchpad_state": "none",
       "sticky": false,
       "type": "con",
       "workspace_layout": "default",
-      "swallows": [
+      "nodes": [
         {
-          "class": "^Google\\-chrome$",
-          "instance": "^google\\-chrome$"
+          "border": "normal",
+          "current_border_width": 2,
+          "floating": "auto_off",
+          "fullscreen_mode": 0,
+          "geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 1196,
+            "height": 1041
+          },
+          "layout": "splith",
+          "marks": [],
+          "name": "i3-resurrect workspace save issue - Claude \u2014 Mozilla Firefox",
+          "orientation": "none",
+          "percent": 1.0,
+          "scratchpad_state": "none",
+          "sticky": false,
+          "type": "con",
+          "workspace_layout": "default",
+          "swallows": [
+            {
+              "class": "firefox_firefox",
+              "instance": "Navigator"
+            }
+          ]
         }
       ]
     },
@@ -61,7 +85,7 @@
       "marks": [],
       "name": null,
       "orientation": "vertical",
-      "percent": 0.30000000000000004,
+      "percent": 0.37500000000000006,
       "scratchpad_state": "none",
       "sticky": false,
       "type": "con",
@@ -89,13 +113,13 @@
           "workspace_layout": "default",
           "swallows": [
             {
-              "class": "^Gnome\\-terminal$",
-              "instance": "^gnome\\-terminal\\-server$"
+              "class": "Gnome\\-terminal",
+              "instance": "gnome\\-terminal\\-server"
             }
           ]
         },
         {
-          "border": "normal",
+          "border": "none",
           "current_border_width": 2,
           "floating": "auto_off",
           "fullscreen_mode": 0,
@@ -107,7 +131,7 @@
           },
           "layout": "splith",
           "marks": [],
-          "name": "Telegram",
+          "name": "\u200e\u2068JWLMerge\u2069 \u2013 (46)",
           "orientation": "none",
           "percent": 0.5,
           "scratchpad_state": "none",
@@ -116,8 +140,8 @@
           "workspace_layout": "default",
           "swallows": [
             {
-              "class": "^TelegramDesktop$",
-              "instance": "^telegram\\-desktop$"
+              "class": "TelegramDesktop",
+              "instance": "telegram\\-desktop"
             }
           ]
         }

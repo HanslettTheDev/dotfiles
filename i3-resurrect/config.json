@@ -4,11 +4,15 @@
         {
             "class": "Gnome-terminal",
             "command": "gnome-terminal"
+        },
+        {
+            "class": "Alacritty",
+            "command": "alacritty"
         }
     ],
     "window_swallow_criteria": {},
     "terminals": [
-        "Gnome-terminal",
-        "Alacritty"
+        "Alacritty",
+        "Gnome-terminal"
     ]
 }

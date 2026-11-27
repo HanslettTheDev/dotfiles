@@ -1,8 +1,7 @@
 [
   {
     "command": [
-      "/snap/bruno/112/bruno",
-      "--no-sandbox"
+      "/opt/google/chrome/chrome"
     ],
     "working_directory": "/home/venom"
   }

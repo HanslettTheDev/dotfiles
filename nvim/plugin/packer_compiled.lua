@@ -224,6 +224,11 @@ _G.packer_plugins = {
     path = "/home/venom/.local/share/nvim/site/pack/packer/start/promise-async",
     url = "https://github.com/kevinhwang91/promise-async"
   },
+  ["render-markdown.nvim"] = {
+    loaded = true,
+    path = "/home/venom/.local/share/nvim/site/pack/packer/start/render-markdown.nvim",
+    url = "https://github.com/MeanderingProgrammer/render-markdown.nvim"
+  },
   ["telescope-fzf-native.nvim"] = {
     loaded = true,
     path = "/home/venom/.local/share/nvim/site/pack/packer/start/telescope-fzf-native.nvim",
