@@ -46,6 +46,13 @@ nitrogen # for background image
 picom # transparency
 pulseaudio
 pavucontrol
+# for my i3 stuff
+polybar
+rofi
+dunst
+copyq
+playerctl
+libnotify-bin
 )
 
 # create the config dir
@@ -366,6 +373,17 @@ function setup_transparency_effects() {
 	echo "[✓] nitrogen config symlinked" 
 }
 
+# Polybar, rofi and dunst setup or what I call Symbiote theme
+function setup_desktop_theme() {
+	echo "[=] Setup polybar, rofi and dunst"
+	for app in polybar rofi dunst; do
+		ln -snfv "$HOME/dotfiles/$app" "$HOME/.config/$app"
+	done
+	chmod +x "$HOME/dotfiles/polybar/launch.sh" "$HOME/dotfiles/polybar/scripts/"*.sh "$HOME/dotfiles/rofi/scripts/"*.sh
+	echo "[✓] desktop theme symlinked"
+}
+
+
 # Install docker 
 
 function source_bashrc() {
@@ -409,6 +427,8 @@ install_nvm # installs node
 bash_config
 
 setup_transparency_effects
+
+setup_desktop_theme
 
 clean_up
 
