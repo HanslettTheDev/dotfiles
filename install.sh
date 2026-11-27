@@ -380,6 +380,9 @@ function setup_desktop_theme() {
 		ln -snfv "$HOME/dotfiles/$app" "$HOME/.config/$app"
 	done
 	chmod +x "$HOME/dotfiles/polybar/launch.sh" "$HOME/dotfiles/polybar/scripts/"*.sh "$HOME/dotfiles/rofi/scripts/"*.sh
+
+    # symlink tmux status conf
+    ln -snfv "$HOME/dotfiles/tmux/venom-status.conf" "$HOME/.venom-status.conf"
 	echo "[✓] desktop theme symlinked"
 }
 
