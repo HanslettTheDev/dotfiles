@@ -1,0 +1,8 @@
+[
+  {
+    "command": [
+      "/usr/share/code/code"
+    ],
+    "working_directory": "/home/venom"
+  }
+]

@@ -9,7 +9,7 @@
     "command": [
       "gnome-terminal"
     ],
-    "working_directory": "/home/venom/dotfiles"
+    "working_directory": "/home/venom/Downloads"
   },
   {
     "command": [
