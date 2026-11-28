@@ -1,5 +1,5 @@
 {
-  "border": "normal",
+  "border": "pixel",
   "current_border_width": -1,
   "floating": "auto_off",
   "fullscreen_mode": 1,
@@ -21,19 +21,19 @@
   "output": "HDMI-1",
   "nodes": [
     {
-      "border": "none",
+      "border": "pixel",
       "current_border_width": 2,
       "floating": "auto_off",
       "fullscreen_mode": 0,
       "geometry": {
-        "x": 240,
-        "y": 90,
-        "width": 1440,
-        "height": 900
+        "x": 18,
+        "y": 56,
+        "width": 935,
+        "height": 1006
       },
       "layout": "splith",
       "marks": [],
-      "name": "Agents",
+      "name": "venom-i3-desktop-guide.md - i3upgrade_tutorial - Visual Studio Code",
       "orientation": "none",
       "percent": 1.0,
       "scratchpad_state": "none",
