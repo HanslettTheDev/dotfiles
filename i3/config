@@ -51,10 +51,19 @@ exec --no-startup-id copyq --start-server
 gaps inner 14
 gaps outer 4
 gaps top 42
-default_border pixel 0
-default_floating_border pixel 0
-hide_edge_borders both
-for_window [class=".*"] border pixel 0
+default_border pixel 2
+default_floating_border pixel 2
+hide_edge_borders none
+for_window [class=".*"] border pixel 2
+
+# Border colours: teal on the focused window, dark grey on the others
+# class                 border   backgr.  text     indicator child_border
+client.focused          #6fb3c4  #6fb3c4  #0d1419  #6fb3c4   #6fb3c4
+client.focused_inactive #1c2327  #1c2327  #8a9da6  #1c2327   #1c2327
+client.unfocused        #1c2327  #1c2327  #8a9da6  #1c2327   #1c2327
+client.urgent           #d98a90  #d98a90  #0d1419  #d98a90   #d98a90
+client.placeholder      #1c2327  #1c2327  #8a9da6  #1c2327   #1c2327
+client.background       #0d1419
 
 bindsym $mod+c exec --no-startup-id ~/.config/rofi/scripts/clipboard.sh
 bindsym $mod+Shift+p exec --no-startup-id ~/.config/rofi/scripts/powermenu.sh
