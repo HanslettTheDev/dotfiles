@@ -8,7 +8,7 @@ right=$'\ue0b4'
 show() {
   case "$1" in
     ""|default) echo "" ;;
-    *) echo "%{T2}%{F$pink}${left}%{T-}%{B$pink}%{F#0d1419} $1 %{B-}%{T2}%{F$pink}${right}%{T-}%{F-} " ;;
+    *) echo "%{T5}%{F$pink}${left}%{T-}%{B$pink}%{F#08131a} $1 %{B-}%{T5}%{F$pink}${right}%{T-}%{F-} " ;;
   esac
 }
 
