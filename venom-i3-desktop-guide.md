@@ -259,7 +259,7 @@ font-0 = JetBrainsMono Nerd Font:size=10;3
 font-1 = JetBrainsMono Nerd Font:size=19;5
 font-2 = JetBrainsMono Nerd Font:size=13;4
 
-modules-left = lcap i3 rcap gap music
+modules-left = lcap i3 rcap gap mode music
 modules-center = lcap date rcap
 modules-right = lcap cpu ram disk rcap gap lcap eth wifi rcap gap lcap volume rcap gap tcapl tray tcapr gap lcap power rcap
 
@@ -284,14 +284,15 @@ type = custom/text
 format = %{T2}%{T-}
 format-foreground = ${colors.island}
 
-; Same rounded ends in the solid tray colour
+; Rounded ends for the tray island, sized to match the tray icons.
+; 16222a is the trayisland colour (the scripts cannot read the [colors] block).
 [module/tcapl]
-inherit = module/lcap
-format-foreground = ${colors.trayisland}
+type = custom/script
+exec = ~/.config/polybar/scripts/cap.sh left 16222a
 
 [module/tcapr]
-inherit = module/rcap
-format-foreground = ${colors.trayisland}
+type = custom/script
+exec = ~/.config/polybar/scripts/cap.sh right 16222a
 
 [module/gap]
 type = custom/text
@@ -331,6 +332,11 @@ ws-icon-8 = 9;9
 ws-icon-9 = 10;0
 
 ; ---- music ----
+
+[module/mode]
+type = custom/script
+exec = ~/.config/polybar/scripts/mode.sh
+tail = true
 
 [module/music]
 type = custom/script
@@ -440,9 +446,9 @@ click-right = pavucontrol
 
 [module/tray]
 type = internal/tray
-tray-size = 16
-tray-spacing = 6
-tray-padding = 2
+tray-size = 22
+tray-spacing = 0
+tray-padding = 0
 tray-background = ${colors.trayisland}
 type = custom/text
 format = 
@@ -499,10 +505,48 @@ color="#d8dee2"
 echo "%{T2}%{F$island}%{T-}%{B$island}%{F#6fb3c4}  %{F$color}$text %{B-}%{T2}%{F$island}%{T-}%{F-}"
 ```
 
+**Create** `~/dotfiles/polybar/scripts/mode.sh`. It shows a pink pill with the mode name (`resize`, `save`, `restore`) while an i3 mode is active, and nothing otherwise. The rounded ends are printed with `\u` escapes, so the file is plain text.
+
+```bash
+#!/usr/bin/env bash
+# Shows a pink pill with the mode name while an i3 mode (resize, save, restore)
+# is active, and nothing otherwise. The rounded ends are printed with \u escapes.
+pink="#d98a90"
+left=$'\ue0b6'
+right=$'\ue0b4'
+
+show() {
+  case "$1" in
+    ""|default) echo "" ;;
+    *) echo "%{T2}%{F$pink}${left}%{T-}%{B$pink}%{F#0d1419} $1 %{B-}%{T2}%{F$pink}${right}%{T-}%{F-} " ;;
+  esac
+}
+
+show default
+i3-msg -t subscribe -m '["mode"]' | while read -r line; do
+  show "$(sed -n 's/.*"change":"\([^"]*\)".*/\1/p' <<<"$line")"
+done
+```
+
+**Create** `~/dotfiles/polybar/scripts/cap.sh`. It prints the rounded ends of the tray island.
+
+```bash
+#!/usr/bin/env bash
+# Usage: cap.sh left|right HEXCOLOUR   (colour without the #)
+# Prints one rounded island end, sized to match the tray icons.
+# The glyphs are printed with \u escapes so this file stays plain text.
+case "$1" in
+  left)  glyph=$'\ue0b6' ;;
+  right) glyph=$'\ue0b4' ;;
+  *) exit 1 ;;
+esac
+echo "%{T3}%{F#$2}${glyph}%{F-}%{T-}"
+```
+
 Make the scripts runnable and link the folder into `~/.config`:
 
 ```bash
-chmod +x ~/dotfiles/polybar/launch.sh ~/dotfiles/polybar/scripts/music.sh
+chmod +x ~/dotfiles/polybar/launch.sh ~/dotfiles/polybar/scripts/*.sh
 ln -sfnv ~/dotfiles/polybar ~/.config/polybar
 ```
 
@@ -517,7 +561,7 @@ Known limits:
 
 - The bar shows only workspaces that have windows (plus the one you are on), not a fixed 1 to 4.
 - Workspace 10 is shown as `0`, matching the Alt+0 key.
-- The tray has its own island with a solid colour (`trayisland`), because polybar's tray cannot draw a see-through background. Change `tray-size` to adjust the icon size.
+- The tray has its own island with a solid colour (`trayisland`), because polybar's tray cannot draw a see-through background. It is slightly shorter than the other islands so the icons fill it from edge to edge. Change `tray-size` (and the font size used in `cap.sh`) to adjust.
 - To hide the IBus keyboard-layout icon (the "EN" icon), run `gsettings set org.freedesktop.ibus.panel show-icon-on-systray false`.
 
 ---
