@@ -42,15 +42,18 @@ exec --no-startup-id pulseaudio --daemon
 exec_always --no-startup-id nitrogen --restore
 
 # Use picom to enable true transparency
-exec_always --no-startup-id picom -b
+# Launcher scripts restart the daemons on every i3 start/restart, so config changes apply
+exec_always --no-startup-id ~/.config/picom/launch.sh
 # Venom Symbiote Theme: floating polybar islands, soft gaps, no titles
 exec_always --no-startup-id ~/.config/polybar/launch.sh
-exec --no-startup-id dunst
+exec_always --no-startup-id ~/.config/dunst/launch.sh
 exec --no-startup-id copyq --start-server
+
+# Laptop: external monitor only while HDMI is connected (does nothing on a desktop)
+exec_always --no-startup-id ~/.config/i3/monitors.sh
 
 gaps inner 14
 gaps outer 4
-gaps top 42
 default_border pixel 2
 default_floating_border pixel 2
 hide_edge_borders none
