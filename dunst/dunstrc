@@ -22,7 +22,9 @@
     vertical_alignment = center
     word_wrap = yes
     ellipsize = end
-    icon_position = off
+    icon_position = left
+    min_icon_size = 32
+    max_icon_size = 40
     show_age_threshold = -1
     sticky_history = no
     history_length = 20
