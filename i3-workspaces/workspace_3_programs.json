@@ -1,7 +1,7 @@
 [
   {
     "command": [
-      "/opt/google/chrome/chrome"
+      "google-chrome"
     ],
     "working_directory": "/home/venom"
   }

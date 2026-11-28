@@ -8,9 +8,30 @@
         {
             "class": "Alacritty",
             "command": "alacritty"
+        },
+        {
+            "class": "TelegramDesktop",
+            "command": "telegram-desktop"
+        },
+        {
+            "class": "firefox_firefox",
+            "command": "firefox"
+        },
+        {
+            "class": "Google-chrome",
+            "command": "google-chrome"
         }
     ],
-    "window_swallow_criteria": {},
+    "window_swallow_criteria": {
+        "firefox_firefox": [
+            "class",
+            "instance"
+        ],
+        "Google-chrome": [
+            "class",
+            "instance"
+        ]
+    },
     "terminals": [
         "Alacritty",
         "Gnome-terminal"

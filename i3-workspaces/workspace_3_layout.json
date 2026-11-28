@@ -1,5 +1,5 @@
 {
-  "border": "normal",
+  "border": "pixel",
   "current_border_width": -1,
   "floating": "auto_off",
   "fullscreen_mode": 0,
@@ -21,7 +21,7 @@
   "output": "HDMI-1",
   "nodes": [
     {
-      "border": "normal",
+      "border": "pixel",
       "current_border_width": 2,
       "floating": "auto_off",
       "fullscreen_mode": 0,
@@ -33,7 +33,7 @@
       },
       "layout": "splith",
       "marks": [],
-      "name": "New Tab - Google Chrome",
+      "name": "Settings - On startup - Google Chrome",
       "orientation": "none",
       "percent": 1.0,
       "scratchpad_state": "none",

@@ -1,19 +1,19 @@
 [
   {
     "command": [
-      "/snap/firefox/9057/usr/lib/firefox/firefox"
+      "firefox"
     ],
     "working_directory": "/home/venom"
   },
   {
     "command": [
-      "gnome-terminal"
+      "alacritty"
     ],
-    "working_directory": "/home/venom/Downloads"
+    "working_directory": "/home/venom/dotfiles"
   },
   {
     "command": [
-      "/snap/telegram-desktop/7196/usr/bin/telegram-desktop"
+      "telegram-desktop"
     ],
     "working_directory": "/home/venom/snap/telegram-desktop/7196/.local/share/TelegramDesktop"
   }

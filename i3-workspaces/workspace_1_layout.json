@@ -1,8 +1,8 @@
 {
-  "border": "normal",
+  "border": "pixel",
   "current_border_width": -1,
   "floating": "auto_off",
-  "fullscreen_mode": 0,
+  "fullscreen_mode": 1,
   "geometry": {
     "x": 0,
     "y": 0,
@@ -42,7 +42,7 @@
       "workspace_layout": "default",
       "nodes": [
         {
-          "border": "normal",
+          "border": "pixel",
           "current_border_width": 2,
           "floating": "auto_off",
           "fullscreen_mode": 0,
@@ -54,7 +54,7 @@
           },
           "layout": "splith",
           "marks": [],
-          "name": "i3wm polybar rofi customization - Claude \u2014 Mozilla Firefox",
+          "name": "JonnyHaystack/i3-resurrect: Simple solution to saving and restoring i3 workspaces \u2014 Mozilla Firefox",
           "orientation": "none",
           "percent": 1.0,
           "scratchpad_state": "none",
@@ -92,19 +92,19 @@
       "workspace_layout": "default",
       "nodes": [
         {
-          "border": "normal",
+          "border": "pixel",
           "current_border_width": 2,
           "floating": "auto_off",
           "fullscreen_mode": 0,
           "geometry": {
             "x": 0,
             "y": 0,
-            "width": 734,
-            "height": 629
+            "width": 800,
+            "height": 600
           },
           "layout": "splith",
           "marks": [],
-          "name": "Terminal",
+          "name": "VENOM - Terminal",
           "orientation": "none",
           "percent": 0.5,
           "scratchpad_state": "none",
@@ -113,25 +113,25 @@
           "workspace_layout": "default",
           "swallows": [
             {
-              "class": "Gnome\\-terminal",
-              "instance": "gnome\\-terminal\\-server"
+              "class": "Alacritty",
+              "instance": "Alacritty"
             }
           ]
         },
         {
-          "border": "none",
+          "border": "pixel",
           "current_border_width": 2,
           "floating": "auto_off",
           "fullscreen_mode": 0,
           "geometry": {
-            "x": 2,
-            "y": 548,
-            "width": 1916,
-            "height": 511
+            "x": 1286,
+            "y": 56,
+            "width": 616,
+            "height": 1006
           },
           "layout": "splith",
           "marks": [],
-          "name": "Telegram (45)",
+          "name": "Telegram (46)",
           "orientation": "none",
           "percent": 0.5,
           "scratchpad_state": "none",
