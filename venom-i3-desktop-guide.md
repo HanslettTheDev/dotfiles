@@ -75,10 +75,19 @@ exec --no-startup-id copyq --start-server
 gaps inner 14
 gaps outer 4
 gaps top 42
-default_border pixel 0
-default_floating_border pixel 0
-hide_edge_borders both
-for_window [class=".*"] border pixel 0
+default_border pixel 2
+default_floating_border pixel 2
+hide_edge_borders none
+for_window [class=".*"] border pixel 2
+
+# Border colours: teal on the focused window, dark grey on the others
+# class                 border   backgr.  text     indicator child_border
+client.focused          #6fb3c4  #6fb3c4  #0d1419  #6fb3c4   #6fb3c4
+client.focused_inactive #1c2327  #1c2327  #8a9da6  #1c2327   #1c2327
+client.unfocused        #1c2327  #1c2327  #8a9da6  #1c2327   #1c2327
+client.urgent           #d98a90  #d98a90  #0d1419  #d98a90   #d98a90
+client.placeholder      #1c2327  #1c2327  #8a9da6  #1c2327   #1c2327
+client.background       #0d1419
 
 bindsym $mod+c exec --no-startup-id ~/.config/rofi/scripts/clipboard.sh
 bindsym $mod+Shift+p exec --no-startup-id ~/.config/rofi/scripts/powermenu.sh
@@ -223,6 +232,8 @@ If they vanish when you copy the files below, paste the file text from the `veno
 [colors]
 none    = #00000000
 island  = #d90f1a20
+; solid twin of the island colour: the tray cannot draw a see-through background
+trayisland = #16222a
 fg      = #d8dee2
 dim     = #8a9da6
 teal    = #6fb3c4
@@ -250,12 +261,12 @@ font-2 = JetBrainsMono Nerd Font:size=13;4
 
 modules-left = lcap i3 rcap gap music
 modules-center = lcap date rcap
-modules-right = lcap cpu ram disk rcap gap lcap eth wifi rcap gap lcap volume tray power rcap
+modules-right = lcap cpu ram disk rcap gap lcap eth wifi rcap gap lcap volume rcap gap tcapl tray tcapr gap lcap power rcap
 
 ; Same bar plus a battery island. launch.sh picks this one when a battery exists.
 [bar/laptop]
 inherit = bar/main
-modules-right = lcap cpu ram disk rcap gap lcap eth wifi rcap gap lcap battery rcap gap lcap volume tray power rcap
+modules-right = lcap cpu ram disk rcap gap lcap eth wifi rcap gap lcap battery rcap gap lcap volume rcap gap tcapl tray tcapr gap lcap power rcap
 
 [settings]
 screenchange-reload = true
@@ -272,6 +283,15 @@ format-foreground = ${colors.island}
 type = custom/text
 format = %{T2}%{T-}
 format-foreground = ${colors.island}
+
+; Same rounded ends in the solid tray colour
+[module/tcapl]
+inherit = module/lcap
+format-foreground = ${colors.trayisland}
+
+[module/tcapr]
+inherit = module/rcap
+format-foreground = ${colors.trayisland}
 
 [module/gap]
 type = custom/text
@@ -423,9 +443,7 @@ type = internal/tray
 tray-size = 16
 tray-spacing = 6
 tray-padding = 2
-tray-background = ${colors.island}
-
-[module/power]
+tray-background = ${colors.trayisland}
 type = custom/text
 format = 
 format-background = ${colors.island}
@@ -499,7 +517,8 @@ Known limits:
 
 - The bar shows only workspaces that have windows (plus the one you are on), not a fixed 1 to 4.
 - Workspace 10 is shown as `0`, matching the Alt+0 key.
-- The tray island is drawn by polybar's own tray, so a few tray icons may look slightly bigger than the text. Change `tray-size` to adjust.
+- The tray has its own island with a solid colour (`trayisland`), because polybar's tray cannot draw a see-through background. Change `tray-size` to adjust the icon size.
+- To hide the IBus keyboard-layout icon (the "EN" icon), run `gsettings set org.freedesktop.ibus.panel show-icon-on-systray false`.
 
 ---
 
@@ -693,7 +712,9 @@ mkdir -p ~/dotfiles/dunst
     vertical_alignment = center
     word_wrap = yes
     ellipsize = end
-    icon_position = off
+    icon_position = left
+    min_icon_size = 32
+    max_icon_size = 40
     show_age_threshold = -1
     sticky_history = no
     history_length = 20
@@ -721,6 +742,8 @@ mkdir -p ~/dotfiles/dunst
 ```bash
 ln -sfnv ~/dotfiles/dunst ~/.config/dunst
 ```
+
+dunst only reads `dunstrc` when it starts. If it was already running (it starts with your session), restart it: `pkill -x dunst; dunst &`.
 
 ---
 
