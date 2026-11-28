@@ -4,7 +4,7 @@
     monitor = 0
     follow = none
     origin = top-right
-    offset = 18x68
+    offset = 18x58
     width = (280, 380)
     height = 300
     notification_limit = 5
