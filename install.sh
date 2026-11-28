@@ -383,6 +383,11 @@ function setup_desktop_theme() {
 
     # symlink tmux status conf
     ln -snfv "$HOME/dotfiles/tmux/venom-status.conf" "$HOME/.venom-status.conf"
+
+	# hide the IBus keyboard-layout tray icon (single layout, so it does nothing)
+	if command_exist gsettings; then
+		gsettings set org.freedesktop.ibus.panel show-icon-on-systray false || true
+	fi
 	echo "[✓] desktop theme symlinked"
 }
 
