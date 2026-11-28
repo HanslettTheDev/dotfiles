@@ -2,6 +2,13 @@
 
 Ubuntu 24.04 · i3 · polybar · rofi · picom · dunst · tmux
 
+> **Newer than the code blocks below.** The polybar, picom, dunst and i3 files in this repo were later reworked and are the source of truth. Where a code block below differs from the repo, use the repo file.
+>
+> - **polybar:** `polybar/launch.sh` defines the icons as `\U` escapes and passes them to `polybar/config.ini` as `${env:…}`. Always start the bar with `launch.sh`. The tray lives inside the right-hand island, so `tcapl`/`tcapr` and `cap.sh` no longer exist. Music is polled every 2 seconds (`scripts/music.sh`), and the i3 mode pill is `scripts/mode.sh`.
+> - **Layout:** the bar is 40 px tall with a transparent 10 px top border, so i3 no longer needs `gaps top 42`.
+> - **picom and dunst:** `picom/launch.sh` and `dunst/launch.sh` restart the daemons on every i3 start or restart, so config changes apply without killing them by hand.
+> - **Laptop:** `i3/monitors.sh` (started from the i3 config) keeps only the HDMI screen on while it is connected.
+
 This guide turns your current i3 setup into the desktop from the mockups you approved. Every file is kept in your `dotfiles` repo and linked into `~/.config`, the same way `install.sh` already does for i3, picom and alacritty.
 
 **What you get**
