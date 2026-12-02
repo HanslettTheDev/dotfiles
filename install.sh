@@ -416,6 +416,11 @@ function clean_up() {
 	echo "[✓] Clean Up Complete"
 }
 
+# Install digitalzen blocker
+function install_blockers() {
+    curl -fsSL https://api.digitalzen.app/downloads/DigitalZen-setup.sh | bash
+}
+
 # Command Flow Setup
 install_required_tools
 
@@ -442,6 +447,8 @@ setup_transparency_effects
 setup_desktop_theme
 
 clean_up
+
+install_blockers
 
 echo "=========================="
 echo "[✓] Installation Complete"
